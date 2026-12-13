@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLX TV（XTV）｜海外で日本のテレビを観る</title>
+<meta name="description" content="海外から日本の地上波・BS・CSをライブと1ヶ月録画で。専用機器は不要、アプリとID・パスワードだけ。無料お試し。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Zen Kaku Gothic New', sans-serif; color: #1d1d1f; -webkit-font-smoothing: antialiased; }
+  a { color: #0a5ca8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  .kicker { font-size: 13px; font-weight: 700; color: #6e6e73; letter-spacing: 0.02em; margin-bottom: 12px; }
+  .card { background: #f5f5f7; border-radius: 22px; }
+  .btn { display: inline-block; background: #0071e3; color: #fff; font-weight: 500; padding: 12px 24px; border-radius: 980px; }
+  .btn:hover { background: #0077ed; text-decoration: none; }
+  .btn.ghost { background: transparent; border: 1px solid #0071e3; color: #0071e3; }
+  .btn.ghost:hover { background: #0071e3; color: #fff; }
+  header.site { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.86); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid #e8e8ed; }
+  header.site .bar { max-width: 1080px; margin: 0 auto; padding: 0 22px; height: 52px; display: flex; align-items: center; gap: 34px; }
+  .logo { font-size: 19px; font-weight: 900; letter-spacing: 0.04em; color: #1d1d1f; }
+  .logo span { color: #0071e3; }
+  nav.main { display: flex; gap: 30px; font-size: 13px; }
+  nav.main a { color: #1d1d1f; }
+  @media (max-width: 640px) { nav.main { display: none; } }
+  h1.hero { font-size: clamp(44px, 6vw, 76px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 18px; }
+  h2.sec { font-size: clamp(34px, 4.4vw, 52px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 18px; }
+  .lead { font-size: 18px; line-height: 1.75; color: #424245; }
+  .grid { display: grid; gap: 20px; }
+  .epg { background: #1d1d1f; border-radius: 18px; color: #f5f5f7; padding: 26px 28px; text-align: left; }
+  .epg .row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #333336; font-size: 15px; }
+  .epg .row:last-child { border-bottom: none; }
+  .epg .ch { color: #a1a1a6; flex: none; width: 9em; }
+  .epg .live { color: #ff6961; font-weight: 700; flex: none; }
+  .chlist { display: grid; gap: 9px; font-size: 14px; color: #424245; line-height: 1.5; }
+  .price { font-size: 46px; font-weight: 900; letter-spacing: -0.03em; }
+  .faq-item { padding: 26px 0; border-bottom: 1px solid #e8e8ed; }
+  .faq-item .q { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .faq-item p { font-size: 16px; line-height: 1.85; color: #424245; margin: 0; }
+  footer.site { background: #f5f5f7; padding: 44px 22px 40px; font-size: 12px; color: #6e6e73; }
+  footer.site a { color: inherit; }
+  .stepnum { font-size: 40px; font-weight: 900; color: #d2d2d7; letter-spacing: -0.03em; line-height: 1; margin-bottom: 18px; }
+
+  /* --- restored: hero video (from v2) --- */
+  .hero-sec { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 84vh; background: #0b0e17; text-align: center; }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,10,18,0.55) 0%, rgba(8,10,18,0.36) 46%, rgba(8,10,18,0.58) 100%); }
+  .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 100%); }
+  .hero-inner { position: relative; z-index: 2; width: 100%; padding: 110px 22px 120px; }
+  .hero-sec h1.hero { color: #ffffff; text-shadow: 0 2px 34px rgba(0,0,0,0.38); }
+  .hero-sub { font-size: clamp(19px, 2.2vw, 26px); font-weight: 500; margin: 0 auto 24px; max-width: 22em; line-height: 1.45; letter-spacing: -0.01em; color: #ffffff; text-shadow: 0 1px 20px rgba(0,0,0,0.4); }
+  .hero-link { color: #ffffff; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.65); padding-bottom: 2px; }
+  .hero-link:hover { text-decoration: none; border-bottom-color: #ffffff; }
+  .hero-note { font-size: 14px; color: rgba(255,255,255,0.88); margin: 20px 0 0; text-shadow: 0 1px 14px rgba(0,0,0,0.45); }
+  .btn.light { background: #ffffff; color: #1d1d1f; }
+  .btn.light:hover { background: rgba(255,255,255,0.88); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <div class="logo">ALLX <span>TV</span></div>
+    <nav class="main">
+      <a href="#features">特長</a>
+      <a href="#channels">チャンネル</a>
+      <a href="#pricing">価格</a>
+      <a href="#setup">はじめ方</a>
+      <a href="#faq">サポート</a>
+    </nav>
+    <div style="margin-left: auto;">
+      <a href="#pricing" style="font-size: 13px; font-weight: 500; color: #0a5ca8;">購入</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero-sec">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="lp-city-poster.jpg" aria-hidden="true">
+    <source src="lp-city.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-fade"></div>
+  <div class="hero-inner">
+    <h1 class="hero">日本のテレビ、そのまま。</h1>
+    <p class="hero-sub">全チャンネル1ヶ月録画。放送中の番組も、頭から。</p>
+    <div style="display: flex; gap: 26px; justify-content: center; align-items: center; flex-wrap: wrap; font-size: 17px;">
+      <a class="btn light" href="#setup">無料で試す</a>
+      <a class="hero-link" href="#pricing">$299 スタートセットを見る</a>
+    </div>
+    <p class="hero-note">専用機器は不要です。アプリとID・パスワードだけですぐに観られます。</p>
+  </div>
+</section>
+
+<section style="padding: 56px 22px 0;">
+  <div style="max-width: 880px; margin: 0 auto; background: linear-gradient(130deg, #ff7a1a 0%, #e85d00 100%); border-radius: 24px; padding: 44px 36px; text-align: center; box-shadow: 0 12px 32px rgba(232,93,0,0.30);">
+    <h2 style="font-size: clamp(26px, 3.4vw, 38px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 14px; color: #ffffff;">まずは無料お試し</h2>
+    <p style="font-size: 17px; line-height: 1.8; color: #fff3e8; margin: 0 auto 28px; max-width: 34em;">お試し用のIDとパスワードをお渡しします。お持ちの機器で、実際の画面をそのまま試せます。料金はかかりません。</p>
+    <div style="display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap;">
+      <a href="https://line.me/R/ti/p/@puj4538n" style="display: inline-flex; align-items: center; justify-content: center; background: #06c755; color: #ffffff; font-weight: 900; font-size: 18px; padding: 16px 36px; border-radius: 999px; text-decoration: none; box-shadow: 0 4px 0 rgba(8,18,48,0.22);">LINEで無料お試しを申し込む</a>
+      <a href="mailto:info@allxtv.com" style="display: inline-flex; align-items: center; justify-content: center; background: #ffffff; color: #e85d00; font-weight: 900; font-size: 18px; padding: 16px 36px; border-radius: 999px; text-decoration: none; box-shadow: 0 4px 0 rgba(8,18,48,0.22);">メールで申し込む</a>
+    </div>
+    <p style="font-size: 14px; color: #ffe3cc; margin: 20px 0 0;">LINE @puj4538n ／ info@allxtv.com</p>
+  </div>
+</section>
+
+<section style="padding: 8px 22px 0;">
+<div style="max-width: 880px; margin: 0 auto;">
+    <div class="epg">
+      <div class="row"><span class="ch">NHK総合</span><span>ニュース・情報番組</span><span class="live">● LIVE</span></div>
+      <div class="row"><span class="ch">日本テレビ</span><span>ドラマ（1ヶ月録画から再生中）</span><span>録画</span></div>
+      <div class="row"><span class="ch">BS朝日</span><span>時代劇（追っかけ視聴中）</span><span>追っかけ</span></div>
+      <div class="row"><span class="ch">J SPORTS</span><span>スポーツ中継</span><span class="live">● LIVE</span></div>
+      <div class="row"><span class="ch">時代劇専門</span><span>映画・ドラマ</span><span>録画</span></div>
+    </div>
+  </div>
+</section>
+<section style="padding: 72px 22px 0;">
+  <div class="wrap">
+    <div class="card" style="padding: 48px 44px; background: #1d1d1f; color: #f5f5f7;">
+      <div class="kicker" style="color: #ff9f0a; font-size: 15px;">VPN不要</div>
+      <h2 style="font-size: clamp(32px, 4vw, 44px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 18px;">VPNはいりません。</h2>
+      <p style="font-size: 19px; line-height: 1.9; color: #e8e8ed; margin: 0 0 16px; max-width: 42em;">ABEMAもアマゾンも、VPNは弾かれます。ネトフリも最初は観られても、後から弾かれます。接続先を選んだり、弾かれたらサーバーを変えたり——そんな面倒な操作は、もういりません。</p>
+      <p style="font-size: 19px; line-height: 1.9; color: #ffffff; font-weight: 700; margin: 0; max-width: 42em;">XTVはVPNなしで、リモコンでチャンネルを変えるだけ。78チャンネル全チャンネル全録画、30日分まるごと見逃し。</p>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding: 96px 22px 0;">
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+      <div class="card" style="padding: 44px 40px; min-height: 320px; display: flex; flex-direction: column;">
+        <div class="kicker">全チャンネル1ヶ月録画</div>
+        <h2 style="font-size: 34px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.22; margin: 0 0 14px;">予約は、いらない。</h2>
+        <p style="font-size: 16px; line-height: 1.8; color: #424245; margin: 0; max-width: 24em;">地上波・BS・CSを常時録画。過去1ヶ月のどの番組でも、見たいと思ったときに呼び出せます。</p>
+      </div>
+      <div class="card" style="padding: 44px 40px; min-height: 320px; display: flex; flex-direction: column;">
+        <div class="kicker">追っかけ視聴</div>
+        <h2 style="font-size: 34px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.22; margin: 0 0 14px;">途中から、じゃない。</h2>
+        <p style="font-size: 16px; line-height: 1.8; color: #424245; margin: 0; max-width: 24em;">始まっている番組も頭から再生。追いついたら、そのまま生放送に合流します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 20px 22px 0;">
+  <div class="wrap grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+    <div class="card" style="padding: 36px 32px;">
+      <div class="kicker">時差</div>
+      <h3 style="font-size: 24px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 12px;">現地時間の番組表</h3>
+      <p style="font-size: 15px; line-height: 1.8; color: #424245; margin: 0;">日本時間との併記も。朝の情報番組を、現地の夜に見つけられます。</p>
+    </div>
+    <div class="card" style="padding: 36px 32px;">
+      <div class="kicker">スポーツ</div>
+      <h3 style="font-size: 24px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 12px;">結果を知る前に</h3>
+      <p style="font-size: 15px; line-height: 1.8; color: #424245; margin: 0;">MLBをはじめ日本のスポーツ中継に対応。頭から追いかけられます。</p>
+    </div>
+    <div class="card" style="padding: 36px 32px;">
+      <div class="kicker">回線</div>
+      <h3 style="font-size: 24px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 12px;">止まらない画質制御</h3>
+      <p style="font-size: 15px; line-height: 1.8; color: #424245; margin: 0;">通信状況を見ながら自動調整。不安定な回線でも再生を続けます。</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 96px 22px 0;">
+  <div class="wrap">
+    <div class="card" style="padding: 44px 40px; background: #1d1d1f; color: #f5f5f7;">
+      <div class="kicker" style="color: #a1a1a6;">はじめ方</div>
+      <h2 style="font-size: 34px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.22; margin: 0 0 14px;">機器は、いらない。</h2>
+      <p style="font-size: 16px; line-height: 1.8; color: #d2d2d7; margin: 0; max-width: 40em;">お持ちのスマホ・PC・タブレットにアプリを入れ、IDとパスワードを入力するだけですぐに観られます。テレビの大画面で観たい方には、設定済みのFire TV Stick／アンドロイドボックスをお送りします。</p>
+      <p style="margin: 22px 0 0;"><a href="https://allxtv.com/download" style="display: inline-block; background: #fff; color: #1d1d1f; font-weight: 500; padding: 10px 20px; border-radius: 980px;">アプリをダウンロード</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="channels" style="padding: 110px 22px 0;">
+  <div class="wrap" style="text-align: center;">
+    <div class="kicker">チャンネル</div>
+    <h2 class="sec">78チャンネル。<br>映画とドラマ、2万本以上。</h2>
+    <p class="lead" style="margin: 0 auto 44px; max-width: 32em;">地上波、BS民放、CS放送まで。すべて1ヶ月録画と追っかけ視聴に対応しています。</p>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); text-align: left;">
+      <div class="card" style="padding: 32px 30px 34px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px;">
+          <h3 style="font-size: 21px; font-weight: 900; letter-spacing: -0.02em; margin: 0;">地上波</h3>
+          <span style="font-size: 13px; color: #6e6e73;">15 ch</span>
+        </div>
+        <div class="chlist">
+          <div>NHK総合・東京</div><div>NHK Eテレ</div><div>日本テレビ</div><div>テレビ朝日</div><div>TBSテレビ</div><div>テレビ東京</div><div>フジテレビ</div><div>TOKYO MX</div><div>NHK総合・大阪</div><div>読売テレビ</div><div>毎日放送</div><div>関西テレビ</div><div>朝日放送</div><div>テレビ大阪</div><div>サンテレビ</div>
+        </div>
+      </div>
+      <div class="card" style="padding: 32px 30px 34px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px;">
+          <h3 style="font-size: 21px; font-weight: 900; letter-spacing: -0.02em; margin: 0;">BS民放</h3>
+          <span style="font-size: 13px; color: #6e6e73;">23 ch</span>
+        </div>
+        <div class="chlist">
+          <div>NHK BS</div><div>BS11</div><div>BSjapanet</div><div>BS日テレ</div><div>BS朝日</div><div>BS-TBS</div><div>BSテレ東</div><div>BSフジ</div><div>WOWOWプレミアム</div><div>WOWOWライブ</div><div>WOWOWシネマ</div><div>スター・チャンネル1</div><div>スター・チャンネル2</div><div>スター・チャンネル3</div><div>グリーンチャンネル</div><div>BSアニマックス</div><div>J SPORTS 1</div><div>J SPORTS 2</div><div>J SPORTS 3</div><div>J SPORTS 4</div><div>BS釣りビジョン</div><div>BS日本映画専門チャンネル</div><div>ディズニー・チャンネル</div>
+        </div>
+      </div>
+      <div class="card" style="padding: 32px 30px 34px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px;">
+          <h3 style="font-size: 21px; font-weight: 900; letter-spacing: -0.02em; margin: 0;">CS放送</h3>
+          <span style="font-size: 13px; color: #6e6e73;">40 ch</span>
+        </div>
+        <div class="chlist">
+          <div>衛星劇場</div><div>GAORA SPORTS</div><div>スカイA sports+</div><div>日テレ G+</div><div>ゴルフネットHD</div><div>時代劇専門チャンネル</div><div>ファミリー劇場HD</div><div>FOX</div><div>MONDO TV</div><div>MUSIC AIR</div><div>MUSIC ON! TV</div><div>ミュージック・ジャパンTV</div><div>スペースシャワーTV</div><div>MTV HD</div><div>カートゥーン ネットワーク</div><div>キッズステーション</div><div>ディズニージュニア</div><div>ディスカバリーチャンネル</div><div>アニマルプラネット</div><div>ヒストリーチャンネル</div><div>ナショナル ジオグラフィック</div><div>TBSチャンネル1</div><div>TBSチャンネル2</div><div>テレ朝チャンネル1</div><div>テレ朝チャンネル2</div><div>CNNj</div><div>旅チャンネル</div><div>フジテレビNEXT</div><div>フジテレビONE</div><div>フジテレビTWO</div><div>東映チャンネル</div><div>チャンネル銀河</div><div>AXN</div><div>AT-X</div><div>AXNミステリー</div><div>日テレNEWS24</div><div>ファイティングTV サムライ</div><div>チャンネルNECO</div><div>日テレプラス</div><div>日経CNBC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" style="padding: 110px 22px 0;">
+  <div class="wrap" style="text-align: center;">
+    <div class="kicker">はじめ方</div>
+    <h2 class="sec">申し込んだら、すぐ。</h2>
+    <p class="lead" style="margin: 0 auto 44px; max-width: 30em;">まずは無料お試し。IDとパスワードをお渡しするだけですぐに試せます。</p>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); text-align: left;">
+      <div style="border: 1px solid #e8e8ed; border-radius: 22px; padding: 32px 30px 34px;">
+        <div class="stepnum">1</div>
+        <h3 style="font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 10px;">無料で試す</h3>
+        <p style="font-size: 15px; line-height: 1.8; color: #424245; margin: 0;">お問い合わせいただければ、お試し用のIDとパスワードをお渡しします。料金はかかりません。</p>
+      </div>
+      <div style="border: 1px solid #e8e8ed; border-radius: 22px; padding: 32px 30px 34px;">
+        <div class="stepnum">2</div>
+        <h3 style="font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 10px;">アプリで観る</h3>
+        <p style="font-size: 15px; line-height: 1.8; color: #424245; margin: 0;">お持ちのスマホ・PC・タブレットにアプリを入れ、IDとパスワードを入力するだけ。専用機器は不要です。<br><a href="https://allxtv.com/download">アプリのダウンロードはこちら</a></p>
+      </div>
+      <div style="border: 1px solid #e8e8ed; border-radius: 22px; padding: 32px 30px 34px;">
+        <div class="stepnum">3</div>
+        <h3 style="font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 10px;">気に入ったら購入</h3>
+        <p style="font-size: 15px; line-height: 1.8; color: #424245; margin: 0;">お支払いはPayPal経由（クレジットカード可）。テレビで観たい方にはセットトップボックスをお届けします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding: 110px 22px 0;">
+  <div class="wrap" style="text-align: center;">
+    <div class="kicker">価格</div>
+    <h2 class="sec">前払い一括、追加費用なし。</h2>
+    <p class="lead" style="margin: 0 auto 44px; max-width: 30em;">お支払いはすべてPayPal経由で完結します。月額の自動課金はありません。</p>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); text-align: left;">
+      <div class="card" style="padding: 40px 36px 42px; display: flex; flex-direction: column;">
+        <div class="kicker">新規の方</div>
+        <h3 style="font-size: 25px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 16px;">スタートセット</h3>
+        <div class="price">$299</div>
+        <div style="font-size: 14px; color: #6e6e73; margin-bottom: 26px;">一括（視聴料6ヶ月分込み）</div>
+        <a class="btn" href="https://allxtv.com" style="display: block; text-align: center; font-size: 16px; padding: 13px; margin-bottom: 26px;">新規の方はこちら</a>
+        <div style="display: grid; gap: 11px; font-size: 15px; color: #424245; line-height: 1.6;">
+          <div>セットトップボックス本体</div>
+          <div>送料込み（国際発送）</div>
+          <div>視聴料 6ヶ月分</div>
+          <div>全チャンネル・全録対応</div>
+          <div>スマホ・PCでも視聴可能</div>
+        </div>
+      </div>
+      <div class="card" id="renew" style="padding: 40px 36px 42px; display: flex; flex-direction: column; outline: 2px solid #0071e3; outline-offset: -2px;">
+        <div class="kicker" style="color: #0071e3;">更新 ・ おすすめ</div>
+        <h3 style="font-size: 25px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 16px;">視聴継続 12ヶ月</h3>
+        <div class="price">$398</div>
+        <div style="font-size: 14px; color: #6e6e73; margin-bottom: 26px;">一括（12ヶ月分）</div>
+        <a class="btn" href="https://allxtv.com" style="display: block; text-align: center; font-size: 16px; padding: 13px; margin-bottom: 26px;">更新はこちらから</a>
+        <div style="display: grid; gap: 11px; font-size: 15px; color: #424245; line-height: 1.6;">
+          <div>視聴継続期間 12ヶ月</div>
+          <div>6ヶ月更新は $240</div>
+          <div>月あたりの負担が最小</div>
+          <div>全チャンネル・全録対応</div>
+          <div>PayPal でのお支払い</div>
+        </div>
+      </div>
+      <div class="card" style="padding: 40px 36px 42px; display: flex; flex-direction: column;">
+        <div class="kicker">機器のみ</div>
+        <h3 style="font-size: 25px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 16px;">セットトップボックス</h3>
+        <div class="price">$120</div>
+        <div style="font-size: 14px; color: #6e6e73; margin-bottom: 26px;">送料込み</div>
+        <a class="btn ghost" href="https://allxtv.com" style="display: block; text-align: center; font-size: 16px; padding: 12px; margin-bottom: 26px;">機器を購入</a>
+        <div style="display: grid; gap: 11px; font-size: 15px; color: #424245; line-height: 1.6;">
+          <div>2台目のご利用に</div>
+          <div>本体一式（送料込み）</div>
+          <div>接続はケーブル2本のみ</div>
+          <div>PayPal でのお支払い</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video" style="padding: 110px 22px 0;">
+  <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <h2 style="font-size: clamp(30px, 3.6vw, 42px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; margin: 0 0 16px;">実際の画面はこちら</h2>
+    <p style="font-size: 16px; line-height: 1.85; color: #6e6e73; margin: 0 auto 36px; max-width: 30em;">番組表からメジャーリーグのライブ、見逃し再生まで。34秒で分かります。</p>
+    <div style="max-width: 360px; margin: 0 auto; aspect-ratio: 9/16;">
+      <iframe src="https://www.youtube.com/embed/l0i8VFoq-kY" title="海外でも日本のテレビ！地上波・BS・CSライブ＋30日見逃し" style="width: 100%; height: 100%; border: 0; border-radius: 16px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding: 110px 22px 0;">
+  <div style="max-width: 800px; margin: 0 auto;">
+    <h2 style="font-size: clamp(30px, 3.6vw, 42px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; margin: 0 0 32px; text-align: center;">よくある質問</h2>
+    <div style="border-top: 1px solid #e8e8ed;">
+      <div class="faq-item">
+        <div class="q">無料お試しはありますか？</div>
+        <p>はい。IDとパスワードをお渡しして実際にお試しいただけます。お気軽にお問い合わせください。</p>
+      </div>
+      <div class="faq-item">
+        <div class="q">専用機器が必要ですか？</div>
+        <p>不要です。お持ちのスマホ・PC・タブレットにアプリを入れ、IDとパスワードを入力するだけで観られます。テレビの大画面で観たい方には、設定済みのFire TV Stick／アンドロイドボックス、またはセットトップボックスをお送りします。</p>
+      </div>
+      <div class="faq-item">
+        <div class="q">インターネット回線はどれくらい必要ですか？</div>
+        <p>フルHD視聴で下り5Mbps以上を推奨しています。回線が細い環境では画質を自動的に落として再生を継続します。</p>
+      </div>
+      <div class="faq-item">
+        <div class="q">日本に一時帰国しても使えますか？</div>
+        <p>はい。同じアカウントのまま、滞在先の時間帯に合わせて番組表が切り替わります。</p>
+      </div>
+      <div class="faq-item">
+        <div class="q">お支払い方法は何がありますか？</div>
+        <p>PayPal経由でのお支払いです。クレジットカードをお使いの場合もPayPalの決済画面からお手続きいただけます。視聴期間の満了前に更新のご案内をお送りします。</p>
+      </div>
+      <div class="faq-item">
+        <div class="q">録画した番組の保存期間は？</div>
+        <p>放送日から1ヶ月間です。お気に入り登録した番組は保存期間を延長できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 110px 22px 120px; text-align: center;">
+  <h2 style="font-size: clamp(34px, 4.6vw, 56px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.14; margin: 0 0 20px;">今夜の番組から、はじめる。</h2>
+  <p style="font-size: 19px; line-height: 1.7; color: #424245; margin: 0 auto 30px; max-width: 26em;">まずは無料お試しから。スタートセット $299（セットトップボックス・送料・視聴料6ヶ月分すべて込み）もご用意しています。</p>
+  <a class="btn" href="#setup" style="font-size: 17px; padding: 14px 30px;">無料で試す</a>
+  <p style="font-size: 14px; color: #6e6e73; margin: 22px 0 0;">お問い合わせ：<a href="mailto:info@allxtv.com">info@allxtv.com</a> ／ LINE @puj4538n</p>
+</section>
+
+<footer class="site">
+  <div style="max-width: 1080px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #d2d2d7;">
+      <div style="display: grid; gap: 10px; align-content: start;">
+        <div style="color: #1d1d1f; font-weight: 700; margin-bottom: 2px;">サービス</div>
+        <a href="#features">特長</a>
+        <a href="#channels">チャンネル</a>
+        <a href="#setup">はじめ方</a>
+        <a href="#pricing">価格</a>
+      </div>
+      <div style="display: grid; gap: 10px; align-content: start;">
+        <div style="color: #1d1d1f; font-weight: 700; margin-bottom: 2px;">サポート</div>
+        <a href="#faq">よくある質問</a>
+        <a href="mailto:info@allxtv.com">お問い合わせ</a>
+        <a href="https://allxtv.com">公式サイト</a>
+      </div>
+      <div style="display: grid; gap: 10px; align-content: start;">
+        <div style="color: #1d1d1f; font-weight: 700; margin-bottom: 2px;">お支払い</div>
+        <a href="#pricing">価格・お支払いについて</a>
+        <a href="#renew">更新手続き</a>
+      </div>
+      <div style="display: grid; gap: 10px; align-content: start;">
+        <div style="color: #1d1d1f; font-weight: 700; margin-bottom: 2px;">連絡先</div>
+        <a href="mailto:info@allxtv.com">info@allxtv.com</a>
+        <span>LINE @puj4538n</span>
+        <a href="https://allxtv.com">https://allxtv.com</a>
+      </div>
+    </div>
+    <div style="padding-top: 22px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+      <span>チャンネル構成は地域・契約内容により変更となる場合があります。</span>
+      <span>© 2026 ALLX TV</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  var video = document.querySelector('.hero-video');
+  if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    try { video.pause(); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
