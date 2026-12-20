@@ -1,0 +1,45 @@
+# ALLX TV（XTV）
+
+> XTV（ALLX TV）は、海外在住の方が日本の地上波・BS・CS全78チャンネルをライブで観られるサービスです。全チャンネル全録画で30日分の見逃し再生に対応し、VPNは不要です。専用機器は不要で、お持ちのスマホ・PC・タブレットにアプリを入れ、IDとパスワードでログインするだけです。テレビの大画面で観たい方には、設定済みのFire TV Stick／アンドロイドボックスをお送りします。
+
+## 料金・お支払い
+- スタートセット: US$299（別途PayPal税、ボックス・送料・視聴料6ヶ月分込み）
+- 更新: 6ヶ月US$240／12ヶ月US$398
+- ボックスのみ: US$120
+- お支払い: PayPal経由（クレジットカードもPayPalの決済画面から利用可能）
+- 無料お試し: お試し用のIDとパスワードをお渡しし、実際にお持ちの機器で試せます
+
+## 必要なもの
+- スマホ・PC・タブレット（Android、iPhone／iPad、Windows、Mac対応）とアプリ、ID・パスワード
+- インターネット回線はフルHD視聴で下り5Mbps以上を推奨
+- VPNは不要
+
+## お問い合わせ
+- メール: info@allxtv.com
+- LINE: @puj4538n
+- WhatsApp: お問い合わせページのリンクから
+
+## 主要ページ
+- [トップ](https://allxtv.com/): サービス概要、78チャンネル、料金、無料お試し
+- [海外で日本のテレビを見る方法](https://allxtv.com/guide.html): 方法の比較と国別ガイド13カ国
+- [よくある質問](https://allxtv.com/faq.html): 無料お試し、必要機器、回線速度、お支払い、録画の保存期間
+- [何があれば使えますか](https://allxtv.com/requirements.html): 対応デバイスと回線速度の目安
+- [設置までの流れ](https://allxtv.com/setup.html): お申し込みから視聴開始まで
+- [アプリのダウンロード](https://allxtv.com/download.html): Android／Windows／Mac／iPhone・iPad
+- [お問い合わせ](https://allxtv.com/contact.html): メール・LINE・WhatsApp
+- [紹介パートナー募集](https://allxtv.com/agent.html): 紹介報酬は初回も更新も20%、在庫・初期費用なし
+
+## 国別ガイド
+- [アメリカ](https://allxtv.com/usa.html)
+- [カナダ](https://allxtv.com/canada.html)
+- [フランス](https://allxtv.com/france.html)
+- [ドイツ](https://allxtv.com/germany.html)
+- [イギリス](https://allxtv.com/uk.html)
+- [オランダ](https://allxtv.com/netherlands.html)
+- [タイ](https://allxtv.com/thailand.html)
+- [ベトナム](https://allxtv.com/vietnam.html)
+- [フィリピン](https://allxtv.com/philippines.html)
+- [インド](https://allxtv.com/india.html)
+- [インドネシア](https://allxtv.com/indonesia.html)
+- [マレーシア](https://allxtv.com/malaysia.html)
+- [シンガポール](https://allxtv.com/singapore.html)
