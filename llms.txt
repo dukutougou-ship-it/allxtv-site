@@ -43,3 +43,10 @@
 - [インドネシア](https://allxtv.com/indonesia.html)
 - [マレーシア](https://allxtv.com/malaysia.html)
 - [シンガポール](https://allxtv.com/singapore.html)
+
+## 使い方ガイド
+- [VPNなしで日本のテレビを見る方法](https://allxtv.com/vpn-nashi.html): VPN＋配信サービスとの比較、VPN不要の理由
+- [海外に住む親へ、日本のテレビを](https://allxtv.com/oya.html): 設定済みボックス送付、設定は電話・LINEで一緒に、支払いはお子さん可
+- [日本食レストラン・お店で日本のテレビを流す方法](https://allxtv.com/shop.html): 店舗のテレビで78チャンネル、設置は要相談
+- [時差があっても日本のテレビ](https://allxtv.com/jisa.html): 全チャンネル全録画・30日見逃し、都市別時差表
+- [Fire TVで日本のテレビを見る方法](https://allxtv.com/fire-tv.html): 設定チェックリスト、お手持ちFire TV／設定済みボックス
