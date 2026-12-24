@@ -193,6 +193,12 @@
   .wc1{background:linear-gradient(160deg,#14532d,#071f12);transform:rotateY(22deg) scale(.93)}
   .wc2{background:linear-gradient(160deg,#b8860b,#3a2a05)}
   .wc3{background:linear-gradient(160deg,#7b1e2b,#2b0a10);transform:rotateY(-22deg) scale(.93)}
+
+  .wcup-countdown{background:#050505;border-top:3px solid #d4af37;border-bottom:3px solid #d4af37;text-align:center;padding:28px 16px 30px;color:#fff3d6;animation:wcup-cdpulse 1.6s ease-in-out infinite}
+  @keyframes wcup-cdpulse{0%,100%{box-shadow:inset 0 0 0 rgba(212,175,55,0)}50%{box-shadow:inset 0 0 64px rgba(212,175,55,.38)}}
+  .wcup-countdown .cd-label{color:#ffd98a;letter-spacing:.22em;font-size:13px;font-weight:700}
+  .wcup-countdown .cd-time{text-shadow:0 0 22px rgba(255,215,94,.75);color:#ffd75e;font-size:clamp(34px,6vw,64px);font-weight:900;line-height:1.25;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+  .wcup-countdown .cd-match{font-size:clamp(15px,2.4vw,20px);font-weight:700}
 </style>
 <link rel="canonical" href="https://allxtv.com/">
 <script type="application/ld+json">
@@ -369,6 +375,35 @@ if(window.__wcupPoster)v.poster=window.__wcupPoster;
 if(window.__wcupVideo){var bin=atob(window.__wcupVideo),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);v.src=URL.createObjectURL(new Blob([arr],{type:'video/mp4'}));v.play().catch(function(){});}
 b.onclick=function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play();}b.textContent=v.muted?'♪ 音を出す':'♪ 音を消す';};
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');try{v.pause();}catch(e){}}
+})();
+</script>
+
+<section class="wcup-countdown" aria-label="女子ワールドカップ初戦カウントダウン">
+  <div class="cd-label" id="cd-label">FIFA女子ワールドカップ 2027 ブラジル</div>
+  <div class="cd-time" id="cd-time">計算中…</div>
+  <div class="cd-match" id="cd-match"></div>
+</section>
+<script>
+(function(){
+  var matches=[
+    {t:Date.UTC(2027,5,28,21,0,0), label:"なでしこジャパン 初戦まであと", match:"6月29日（火）日本時間 朝6時　日本 vs メキシコ"},
+    {t:Date.UTC(2027,6,3,23,0,0),  label:"日本 vs オランダまであと",       match:"7月4日（日）日本時間 朝8時　日本 vs オランダ（マラカナン）"},
+    {t:Date.UTC(2027,6,8,19,0,0),  label:"日本 vs アルジェリアまであと",   match:"7月9日（金）日本時間 朝4時　日本 vs アルジェリア"}
+  ];
+  var labelEl=document.getElementById('cd-label'), timeEl=document.getElementById('cd-time'), matchEl=document.getElementById('cd-match');
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){
+    var now=Date.now(), m=null;
+    for(var i=0;i<matches.length;i++){ if(matches[i].t>now){m=matches[i];break;} }
+    if(!m){ labelEl.textContent="FIFA女子ワールドカップ 2027 ブラジル"; timeEl.textContent="なでしこジャパン、世界で応援。"; matchEl.textContent="日本戦は全チャンネル全録画、30日間いつでも見られます。"; return; }
+    var diff=m.t-now;
+    var d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000),
+        mi=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+    labelEl.textContent=m.label;
+    timeEl.textContent=d+"日 "+pad(h)+"時間 "+pad(mi)+"分 "+pad(s)+"秒";
+    matchEl.textContent=m.match;
+  }
+  tick(); setInterval(tick,1000);
 })();
 </script>
 
