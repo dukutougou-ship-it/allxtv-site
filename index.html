@@ -349,31 +349,32 @@ footer.site .f-head{color:var(--fx-green);font-family:var(--fx-mono);font-size:1
  footer.site{padding:64px 20px 40px}
 }
 
-/* coloured card faces (Ryuichi: こう言う枠は色が欲しいね) */
+/* coloured card faces, balanced (Ryuichi: 枠は色が欲しいね / バランスは取れる？)
+   navy base; match cards strongest, channel cards medium, menu cards tinted.
+   hues run in order so neighbours never clash; lightness kept even for white text. */
 .wcup-card{transition:filter .2s ease}
-.wcup-card.wc1{background:linear-gradient(150deg,#0d4a32 0%,#072e20 100%)}
-.wcup-card.wc2{background:linear-gradient(150deg,#8a4d00 0%,#573000 100%)}
-.wcup-card.wc3{background:linear-gradient(150deg,#7c1d2e 0%,#470f1b 100%)}
-.wcup-card:hover{filter:brightness(1.22)}
+.wcup-card.wc1{background:linear-gradient(150deg,#11402e 0%,#0a2b1f 100%)}
+.wcup-card.wc2{background:linear-gradient(150deg,#6e4208 0%,#472a05 100%)}
+.wcup-card.wc3{background:linear-gradient(150deg,#5e1e2c 0%,#3d121d 100%)}
+.wcup-card:hover{filter:brightness(1.18)}
 .wc1 small{color:#8be87d}.wc2 small{color:#ffd27a}.wc3 small{color:#ffb3ba}
-.menu-card{transition:filter .2s ease}
-.menu-card.c-orange{background:linear-gradient(150deg,#9a3d00 0%,#5f2400 100%)}
-.menu-card.c-teal{background:linear-gradient(150deg,#006b6a 0%,#003f3e 100%)}
-.menu-card.c-navy{background:linear-gradient(150deg,#16409c 0%,#0a2560 100%)}
-.grid .menu-card:nth-child(6n+4){background:linear-gradient(150deg,#5b2a86 0%,#351757 100%)}
-.grid .menu-card:nth-child(6n+5){background:linear-gradient(150deg,#8c1d2f 0%,#54101d 100%)}
-.grid .menu-card:nth-child(6n+6){background:linear-gradient(150deg,#14663c 0%,#0a3d23 100%)}
-.menu-card:hover{filter:brightness(1.2);text-decoration:none}
-.menu-card .mc-sub{color:rgba(255,255,255,.85)}
-.menu-card .mc-arrow{border-color:rgba(255,255,255,.75);color:#fff}
-.panel-navy .grid>div:nth-child(1){background:linear-gradient(150deg,#16409c 0%,#0a2560 100%)!important}
-.panel-navy .grid>div:nth-child(2){background:linear-gradient(150deg,#006b6a 0%,#003f3e 100%)!important}
-.panel-navy .grid>div:nth-child(3){background:linear-gradient(150deg,#5b2a86 0%,#351757 100%)!important}
+.menu-card{transition:filter .2s ease,border-color .2s ease}
+.grid .menu-card:nth-child(6n+1){background:linear-gradient(150deg,#16294f 0%,#101d38 100%);border-top:3px solid #4d7dd1}
+.grid .menu-card:nth-child(6n+2){background:linear-gradient(150deg,#0e3436 0%,#0a2426 100%);border-top:3px solid #00b7b5}
+.grid .menu-card:nth-child(6n+3){background:linear-gradient(150deg,#173a28 0%,#10291c 100%);border-top:3px solid #57b877}
+.grid .menu-card:nth-child(6n+4){background:linear-gradient(150deg,#3d2c10 0%,#2a1e0a 100%);border-top:3px solid #d9a441}
+.grid .menu-card:nth-child(6n+5){background:linear-gradient(150deg,#3f1d26 0%,#2b131a 100%);border-top:3px solid #c65b6e}
+.grid .menu-card:nth-child(6n+6){background:linear-gradient(150deg,#2b2145 0%,#1d1730 100%);border-top:3px solid #8a72c9}
+.menu-card:hover{filter:brightness(1.25);text-decoration:none}
+.menu-card .mc-sub{color:rgba(255,255,255,.82)}
+.menu-card .mc-arrow{border-color:rgba(255,255,255,.65);color:#fff}
+.panel-navy .grid>div:nth-child(1){background:linear-gradient(150deg,#1a3468 0%,#12244a 100%)!important;border-top:3px solid #4d7dd1}
+.panel-navy .grid>div:nth-child(2){background:linear-gradient(150deg,#0f4445 0%,#0a2f30 100%)!important;border-top:3px solid #00b7b5}
+.panel-navy .grid>div:nth-child(3){background:linear-gradient(150deg,#3a2a5e 0%,#271c42 100%)!important;border-top:3px solid #8a72c9}
 .panel-navy .grid>div{transition:filter .2s ease}
-.panel-navy .grid>div:hover{filter:brightness(1.2)}
+.panel-navy .grid>div:hover{filter:brightness(1.18)}
 .panel-navy .grid span{color:#ffd27a!important}
 .panel-navy .grid p{color:rgba(255,255,255,.88)!important}
-
 </style>
 <link rel="canonical" href="https://allxtv.com/">
 <script type="application/ld+json">
